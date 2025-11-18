@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Problema#2</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <nav>
+    <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="problema1.html">Problema 1</a></li>
+        <li><a href="problema2.html">Problema 2</a></li>
+        <li><a href="problema3.html">Problema 3</a></li>
+        <li><a href="problema4.html">Problema 4</a></li>
+    </ul>
+</nav>
+<h1>Problema 2: Categoría de empleado</h1>
+
+<label>Ingrese código de 3 dígitos:</label>
+<input type="text" id="codigo" maxlength="3">
+<button onclick="verCategoria()">Ver categoría</button>
+
+<p id="resultado"></p>
+
+<script>
+function verCategoria() {
+    const codigo = document.getElementById("codigo").value;
+
+    if (codigo.length !== 3 || isNaN(codigo)) {
+        document.getElementById("resultado").innerText = "Código inválido";
+        return;
+    }
+
+    let pares = 0;
+    for (let i = 0; i < codigo.length; i++) {
+        if (codigo[i] % 2 === 0) pares++;
+    }
+
+    let categoria = "";
+    if (pares === 3) categoria = "Director General";
+    else if (pares === 2) categoria = "Directivo";
+    else if (pares === 1) categoria = "Staff";
+    else categoria = "Seguridad";
+
+    document.getElementById("resultado").innerText = categoria;
+}
+</script>    
+</body>
+</html>

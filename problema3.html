@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Problema#3</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <nav>
+    <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="problema1.html">Problema 1</a></li>
+        <li><a href="problema2.html">Problema 2</a></li>
+        <li><a href="problema3.html">Problema 3</a></li>
+        <li><a href="problema4.html">Problema 4</a></li>
+    </ul>
+</nav>
+<h1>Problema 3: Pendiente</h1>
+
+<label>x1:</label><input id="x1">
+<label>y1:</label><input id="y1"><br><br>
+
+<label>x2:</label><input id="x2">
+<label>y2:</label><input id="y2"><br><br>
+
+<button onclick="calcularPendiente()">Calcular</button>
+
+<p id="resultado"></p>
+
+<script>
+function calcularPendiente() {
+    const x1 = parseFloat(document.getElementById("x1").value);
+    const y1 = parseFloat(document.getElementById("y1").value);
+    const x2 = parseFloat(document.getElementById("x2").value);
+    const y2 = parseFloat(document.getElementById("y2").value);
+
+    if (x2 - x1 === 0) {
+        document.getElementById("resultado").innerText = "Pendiente indefinida (división entre 0)";
+        return;
+    }
+
+    const m = (y2 - y1) / (x2 - x1);
+    document.getElementById("resultado").innerText = "Pendiente: " + m;
+}
+</script>    
+</body>
+</html>

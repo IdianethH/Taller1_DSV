@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>problema#4</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <nav>
+    <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="problema1.html">Problema 1</a></li>
+        <li><a href="problema2.html">Problema 2</a></li>
+        <li><a href="problema3.html">Problema 3</a></li>
+        <li><a href="problema4.html">Problema 4</a></li>
+    </ul>
+</nav>
+<h1>Problema 4: Estado del clima</h1>
+
+<label>Temperatura (°C):</label>
+<input type="number" id="temp"><br><br>
+
+<label>Humedad (%):</label>
+<input type="number" id="hum"><br><br>
+
+<button onclick="clima()">Calcular</button>
+
+<p id="resultado"></p>
+
+<script>
+function clima() {
+    const t = parseFloat(document.getElementById("temp").value);
+    const h = parseFloat(document.getElementById("hum").value);
+    let msg = "";
+
+    if (t < 10) {
+        msg = "Clima frío";
+    } else if (t >= 10 && t <= 25) {
+        if (h < 60) msg = "Clima templado y seco";
+        else msg = "Clima templado y húmedo";
+    } else if (t >= 26 && t <= 35) {
+        msg = "Clima cálido";
+    } else if (t > 35) {
+        msg = "Clima caluroso extremo, mantente hidratado";
+    } else {
+        msg = "Valores fuera de rango, verifica los datos";
+    }
+
+    document.getElementById("resultado").innerText = msg;
+}
+</script>    
+</body>
+</html>
